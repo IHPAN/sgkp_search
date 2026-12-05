@@ -6,8 +6,28 @@ const CHAT_HISTORY_TURNS = 8;
 const CHAT_HISTORY_ANSWER_CHARS = 5000;
 const THEME_STORAGE_KEY = "sgkp-theme";
 const LANGUAGE_STORAGE_KEY = "sgkp-language";
+const PRIVACY_STORAGE_KEY = "sgkp-privacy-notice";
+const PRIVACY_NOTICE_VERSION = "2026-12-05.1";
 const UI_COPY = {
   pl: {
+    privacyNoticeTitle: "Prywatność i dane w wersji beta",
+    privacyChatLoggingOn: "W okresie testów zapisujemy treść pytań z Konwersacji, aby diagnozować działanie i poprawiać aplikację. Treść pytań nie jest automatycznie anonimizowana — nie wpisuj danych osobowych ani poufnych.",
+    privacyChatLoggingOff: "W tej instancji zapis diagnostyczny pytań z Konwersacji jest wyłączony. Pytania nadal są przesyłane do usług modeli w celu przygotowania odpowiedzi. Nie wpisuj danych osobowych ani poufnych.",
+    privacyChatLoggingUnknown: "W okresie testów pytania z Konwersacji mogą być zapisywane w celach diagnostyki i poprawy aplikacji. Nie można potwierdzić bieżącego ustawienia zapisu. Nie wpisuj danych osobowych ani poufnych.",
+    privacyNoticeStorage: "W przeglądarce zapamiętujemy wybrany język, motyw i potwierdzenie przeczytania tej informacji.",
+    privacyDetails: "Szczegóły przetwarzania danych", privacyPolicy: "Polityka prywatności IH PAN",
+    privacyAcknowledge: "Rozumiem", privacyFooter: "Prywatność i dane", privacyClose: "Zamknij informację o prywatności",
+    privacyLoggingTitle: "Zapisywanie pytań w okresie testów",
+    privacyLoggingDetails: "Przy włączonym logowaniu zapis obejmuje pytanie, datę, filtry i informacje techniczne o przetwarzaniu. Log Konwersacji nie zawiera adresu IP ani identyfikatora przeglądarki, ale treść pytania nie jest automatycznie anonimizowana.",
+    privacySearchLogging: "Włączony jest także tryb diagnostyczny Wyszukiwania: zapytania semantyczne z dodatkową weryfikacją i wyniki ocen mogą być zapisywane w plikach CSV.",
+    privacyServerLogs: "Serwer i pośrednicy sieciowi mogą prowadzić odrębne logi techniczne, zawierające np. adres IP i adres żądania.",
+    privacyBrowserTitle: "Dane w przeglądarce",
+    privacyBrowserDetails: "Aplikacja nie ustawia własnych plików cookies ani nie zawiera skryptów reklamowych i analitycznych. W pamięci localStorage zapisuje wybrany język, motyw oraz wersję przeczytanej informacji o danych. Zapisy te pozostają do ich usunięcia w ustawieniach przeglądarki. Potwierdzenie „Rozumiem” dotyczy przeczytania informacji, nie jest zgodą na dodatkowe przetwarzanie danych.",
+    privacyHistory: "Historia rozmowy jest przechowywana w pamięci otwartej karty i przesyłana na serwer przy kolejnych pytaniach. „Wyczyść rozmowę” usuwa ją z tej karty, ale nie usuwa zapisów serwerowych.",
+    privacyProvidersTitle: "Usługi modeli",
+    privacyProviders: "Pytania, historia potrzebna do odpowiedzi i wybrane fragmenty SGKP są przetwarzane przez usługi modeli. Zależnie od konfiguracji i dostępności mogą być przekazywane również do usług zewnętrznych: OpenAI, Jina AI lub OpenRouter i dostawcy obsługującego dany model. Dotyczy to także wywołań pomocniczych; oznaczenie dostawcy końcowej odpowiedzi nie opisuje całej drogi przetwarzania.",
+    privacyContactTitle: "Polityka prywatności i kontakt",
+    privacyContact: "Pytania dotyczące danych osobowych można kierować do Inspektora Ochrony Danych IH PAN:",
     documentTitle: "SGKP — wyszukiwanie i konwersacja", brandName: "Słownik Geograficzny\nKrólestwa Polskiego",
     brandAria: "SGKP — przejdź do wyszukiwania", viewsAria: "Widoki aplikacji", languageAria: "Język interfejsu", themeToggleTitle: "Zmień motyw",
     searchPageTitle: "Wyszukiwanie w SGKP", chatPageTitle: "Konwersacja o treści SGKP", browsePageTitle: "Przeglądanie haseł SGKP",
@@ -156,6 +176,24 @@ const UI_COPY = {
     sourceFallback: "Źródło"
   },
   en: {
+    privacyNoticeTitle: "Privacy and data in the beta version",
+    privacyChatLoggingOn: "During testing, we record Conversation questions to diagnose and improve the application. Question text is not automatically anonymised — do not enter personal or confidential information.",
+    privacyChatLoggingOff: "Diagnostic recording of Conversation questions is disabled in this instance. Questions are still sent to model services to prepare answers. Do not enter personal or confidential information.",
+    privacyChatLoggingUnknown: "During testing, Conversation questions may be recorded to diagnose and improve the application. The current recording setting could not be confirmed. Do not enter personal or confidential information.",
+    privacyNoticeStorage: "Your browser remembers your selected language, theme and acknowledgement of this notice.",
+    privacyDetails: "Data processing details", privacyPolicy: "IH PAN privacy policy (in Polish)",
+    privacyAcknowledge: "Understood", privacyFooter: "Privacy and data", privacyClose: "Close privacy information",
+    privacyLoggingTitle: "Recording questions during testing",
+    privacyLoggingDetails: "When logging is enabled, the record includes the question, date, filters and technical processing details. The Conversation log does not include an IP address or browser identifier, but question text is not automatically anonymised.",
+    privacySearchLogging: "Search diagnostic mode is also enabled: semantic queries with additional verification and their assessment results may be recorded in CSV files.",
+    privacyServerLogs: "The server and network intermediaries may keep separate technical logs, including, for example, IP addresses and request URLs.",
+    privacyBrowserTitle: "Data in your browser",
+    privacyBrowserDetails: "The application does not set its own cookies or include advertising or analytics scripts. It stores your selected language, theme and the acknowledged notice version in localStorage. These records remain until you delete them in your browser settings. “Understood” acknowledges that you have read the notice; it is not consent to additional data processing.",
+    privacyHistory: "Conversation history is kept in the memory of the open tab and sent to the server with subsequent questions. “Clear conversation” removes it from that tab, but does not delete server records.",
+    privacyProvidersTitle: "Model services",
+    privacyProviders: "Questions, conversation history needed for an answer and selected SGKP passages are processed by model services. Depending on configuration and availability, they may also be sent to external services: OpenAI, Jina AI, or OpenRouter and the provider serving the model. This also applies to helper calls; the final answer’s provider label does not describe the entire processing path.",
+    privacyContactTitle: "Privacy policy and contact",
+    privacyContact: "For questions about personal data, contact the IH PAN Data Protection Officer:",
     documentTitle: "SGKP — Search and Conversation", brandName: "Geographical Dictionary\nof the Kingdom of Poland",
     brandAria: "SGKP — go to search", viewsAria: "Application views", languageAria: "Interface language", themeToggleTitle: "Change theme",
     searchPageTitle: "Search SGKP", chatPageTitle: "Conversation about SGKP", browsePageTitle: "Browse SGKP entries",
@@ -314,12 +352,48 @@ const EXAMPLE_GROUPS = [
   {category: "counts", label: "examplesCounts", questions: ["exampleReligiousCount", "exampleSpasCount", "exampleLibrariesCount", "exampleCustomsCount"]},
 ];
 let currentLanguage = "pl";
+let privacyConfig = {chat_logging: null, search_logging: null};
 const state = { page: 1, hasNext: false, entry: null, highlight: null, request: 0, gminas: [], parishes: [], chatBusy: false,
   chatController: null, chatGeneration: 0, chatHistory: [], exportTurns: [], searchData: null, searchOffsets: {},
   browsePage: 1, browseHasNext: false, browseData: null, browseRequest: 0, browseView: "list", showParentContext: true,
   filtersCollapsed: window.matchMedia("(max-width: 760px)").matches };
 
 function setText(node, value) { node.textContent = value == null ? "" : String(value); }
+function privacyNoticeFingerprint() {
+  return JSON.stringify([PRIVACY_NOTICE_VERSION, privacyConfig.chat_logging, privacyConfig.search_logging]);
+}
+function renderPrivacyInformation() {
+  const key = privacyConfig.chat_logging === true ? "privacyChatLoggingOn"
+    : privacyConfig.chat_logging === false ? "privacyChatLoggingOff" : "privacyChatLoggingUnknown";
+  document.querySelectorAll("[data-privacy-chat-log]").forEach(node => setText(node, t(key)));
+  document.querySelectorAll("[data-privacy-search-log]").forEach(node => {
+    node.hidden = privacyConfig.search_logging !== true;
+    setText(node, t("privacySearchLogging"));
+  });
+}
+function initializePrivacyInformation() {
+  try {
+    const config = JSON.parse($("privacy-config").textContent);
+    for (const key of ["chat_logging", "search_logging"]) {
+      if (typeof config?.[key] === "boolean") privacyConfig[key] = config[key];
+    }
+  } catch { /* Show a cautious notice if the instance configuration is unavailable. */ }
+  let acknowledged = false;
+  try { acknowledged = localStorage.getItem(PRIVACY_STORAGE_KEY) === privacyNoticeFingerprint(); }
+  catch { /* Without storage the notice appears on each page load. */ }
+  $("privacy-notice").hidden = acknowledged;
+  renderPrivacyInformation();
+  $("acknowledge-privacy").addEventListener("click", () => {
+    try { localStorage.setItem(PRIVACY_STORAGE_KEY, privacyNoticeFingerprint()); }
+    catch { /* Dismiss for this page even when persistent storage is blocked. */ }
+    $("privacy-notice").hidden = true;
+    document.querySelector('.nav-tab[aria-selected="true"]')?.focus({preventScroll: true});
+  });
+  document.querySelectorAll("[data-open-privacy]").forEach(button => {
+    button.addEventListener("click", () => $("privacy-dialog").showModal());
+  });
+  $("close-privacy").addEventListener("click", () => $("privacy-dialog").close());
+}
 function t(key, values = {}) {
   const template = UI_COPY[currentLanguage][key] ?? UI_COPY.pl[key] ?? key;
   return template.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
@@ -341,6 +415,7 @@ function applyLanguage(language, persist = false) {
   currentLanguage = language === "en" ? "en" : "pl";
   document.documentElement.lang = currentLanguage;
   document.title = t("documentTitle");
+  renderPrivacyInformation();
   document.querySelectorAll("[data-i18n]").forEach(node => {
     const value = t(node.dataset.i18n);
     if (node.dataset.i18n === "brandName") {
@@ -1388,6 +1463,7 @@ async function submitChat(event) {
   }
 }
 async function initialize() {
+  initializePrivacyInformation();
   applyTheme(storedTheme());
   applyLanguage(storedLanguage());
   for (const button of document.querySelectorAll("[data-language]")) {

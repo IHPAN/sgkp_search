@@ -82,7 +82,7 @@ HIGHLIGHT_START = "⟪SGKP-HL⟫"
 HIGHLIGHT_END = "⟪/SGKP-HL⟫"
 _manifest_lock = threading.Lock()
 _manifest_version = None
-APP_VER = "20261010"
+APP_VER = "20261205"
 
 
 def manifest() -> dict:
@@ -1256,7 +1256,15 @@ def service_error_message(exc: ServiceError) -> str:
 @app.get("/")
 def home():
     html = (Path(app.static_folder) / "index.html").read_text(encoding="utf-8")
-    return render_template_string(html, app_version=APP_VER)
+    privacy_config = {
+        "chat_logging": os.getenv("CHAT_DEBUG", "false").strip().lower() in {"true", "1", "yes", "on"},
+        "search_logging": os.getenv("SEARCH_RELEVANCE_MODE", "off").strip().lower() == "diagnostic",
+    }
+    response = app.make_response(render_template_string(html, app_version=APP_VER,
+                                                        privacy_config=privacy_config))
+    # The notice must describe this instance, rather than a cached logging configuration.
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.get("/api/v1/search")
